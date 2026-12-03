@@ -1,0 +1,8 @@
+/target
+/bin
+/data
+*.db
+*.db-shm
+*.db-wal
+newpci.port
+.DS_Store

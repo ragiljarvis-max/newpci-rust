@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="npci-lightpink">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="newpci-version" content="__VERSION__">
+<title>NEWPCI</title>
+<link rel="icon" href="/assets/icon.svg?v=__VERSION__" type="image/svg+xml">
+<link rel="stylesheet" href="/css/app.css?v=__VERSION__">
+<script>
+/* anti-flash: terapkan tema tersimpan sebelum body dirender */
+try { var t = localStorage.getItem('newpci-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch(e){}
+// Fase 35: mode embed (iframe tab) — sembunyikan shell, tampilkan konten app saja.
+try { if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed'); } catch(e){}
+</script>
+<script>
+/* NEWPCI error overlay — tampilkan error (bukan layar kosong). */
+(function () {
+  function show(kind, msg, stack) {
+    try {
+      var el = document.getElementById('npci-err');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'npci-err';
+        el.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#B03527;color:#fff;' +
+          'font:12px/1.5 ui-monospace,monospace;padding:10px 14px;max-height:45vh;overflow:auto;white-space:pre-wrap;';
+        el.innerHTML = '<b>Terjadi error — halaman mungkin tidak tampil.</b>' +
+          '<div style="opacity:.85;margin:4px 0 8px">Salin pesan ini lalu laporkan.</div>' +
+          '<div id="npci-err-body"></div>' +
+          '<button id="npci-err-x" style="margin-top:8px;background:#fff;color:#B03527;border:0;border-radius:6px;padding:4px 10px;cursor:pointer">Tutup</button>';
+        (document.body || document.documentElement).appendChild(el);
+        el.querySelector('#npci-err-x').onclick = function () { el.style.display = 'none'; };
+      }
+      el.style.display = 'block';
+      el.querySelector('#npci-err-body').textContent += '[' + kind + '] ' + msg + (stack ? ('\n' + stack) : '') + '\n';
+    } catch (e) {}
+  }
+  window.addEventListener('error', function (e) { show('error', (e.message || 'unknown') + ' @ ' + (e.filename || '') + ':' + (e.lineno || ''), e.error && e.error.stack); });
+  window.addEventListener('unhandledrejection', function (e) { var r = e.reason || {}; show('promise', (r && (r.message || r)) + '', r && r.stack); });
+  window.__npciError = show;
+})();
+</script>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="app-head">
+    <div class="brand" id="brand">
+      <span class="brand-mark">N</span>
+      <span class="brand-name">NEWPCI</span>
+    </div>
+    <span class="badge ver" id="app-ver" title="versi aplikasi">v__VERSION__</span>
+    <div class="crumb-wrap"><span class="crumb" id="crumb"><b>Beranda</b></span></div>
+    <div class="right" id="topbar-right"></div>
+  </header>
+
+  <div class="tabbar" id="tabbar" role="tablist" aria-label="Tab aplikasi"></div>
+
+  <div class="app-body">
+    <div class="fab-root" id="fab-root"></div>
+
+    <main class="wrap" id="view" tabindex="-1">
+      <noscript><div class="empty">Aplikasi ini butuh JavaScript. Aktifkan JavaScript lalu muat ulang.</div></noscript>
+      <div class="card"><div class="card-b"><div class="skeleton" style="width:35%"></div><div class="skeleton" style="width:60%;margin-top:8px"></div><div class="skeleton" style="width:45%;margin-top:8px"></div></div></div>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/js/icons.js?v=__VERSION__"></script>
+<script src="/js/ui.js?v=__VERSION__"></script>
+<script src="/js/api.js?v=__VERSION__"></script>
+<script src="/js/themes.js?v=__VERSION__"></script>
+<script src="/vendor/xlsx.full.min.js?v=__VERSION__"></script>
+<script src="/vendor/jspdf.umd.min.js?v=__VERSION__"></script>
+<script src="/vendor/jspdf.plugin.autotable.min.js?v=__VERSION__"></script>
+<script src="/js/fab.js?v=__VERSION__"></script>
+<script src="/js/router.js?v=__VERSION__"></script>
+<script src="/js/views/dashboard.js?v=__VERSION__"></script>
+<script src="/js/views/pcitodo.js?v=__VERSION__"></script>
+<script src="/js/views/graphs.js?v=__VERSION__"></script>
+<script src="/js/views/appio.js?v=__VERSION__"></script>
+<script src="/js/views/appfact.js?v=__VERSION__"></script>
+<script src="/js/views/pcisj.js?v=__VERSION__"></script>
+<script src="/js/views/pcibonasset.js?v=__VERSION__"></script>
+<script src="/js/views/pcibonmanual.js?v=__VERSION__"></script>
+<script src="/js/views/pciviewreceiving.js?v=__VERSION__"></script>
+<script src="/js/views/pciviewissuing.js?v=__VERSION__"></script>
+<script src="/js/views/pcionhandsp.js?v=__VERSION__"></script>
+<script src="/js/views/pcidetailtransactionmould.js?v=__VERSION__"></script>
+<script src="/js/views/pcidetailtransactionperitem.js?v=__VERSION__"></script>
+<script src="/js/views/parity.js?v=__VERSION__"></script>
+<script src="/js/views/parity-sdi.js?v=__VERSION__"></script>
+<script src="/js/views/pcionhandmould.js?v=__VERSION__"></script>
+<script src="/js/views/pcidetailtransaction.js?v=__VERSION__"></script>
+<script src="/js/views/pcirekondisidmp.js?v=__VERSION__"></script>
+<script src="/js/views/pcimaterialtransactionsp.js?v=__VERSION__"></script>
+<script src="/js/views/pcimaterialtransactionmould.js?v=__VERSION__"></script>
+<script src="/js/views/pcinotag.js?v=__VERSION__"></script>
+<script src="/js/views/pciinterorg.js?v=__VERSION__"></script>
+<script src="/js/views/pciadjsp.js?v=__VERSION__"></script>
+<script src="/js/views/pciadjmould.js?v=__VERSION__"></script>
+<script src="/js/views/pcishift.js?v=__VERSION__"></script>
+<script src="/js/views/pciba.js?v=__VERSION__"></script>
+<script src="/js/views/pcimouldretak.js?v=__VERSION__"></script>
+<script src="/js/app.js?v=__VERSION__"></script>
+</body>
+</html>

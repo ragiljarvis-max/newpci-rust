@@ -1,0 +1,8 @@
+web/vendor/ — library pihak ketiga (di-vendor dari acuan NEWPCI v4.5.1, offline, TANPA CDN)
+
+- xlsx.full.min.js            SheetJS Community Edition — Apache License 2.0 (https://sheetjs.com)
+- jspdf.umd.min.js            jsPDF 3.0.3 — MIT (https://github.com/parallax/jsPDF)
+- jspdf.plugin.autotable.min.js  jsPDF-AutoTable — MIT (https://github.com/simonbengtsson/jsPDF-AutoTable)
+
+Salinan verbatim dari acuan/js/ (tidak dimodifikasi). Dimuat lokal via go:embed
+(web/vendor ikut `all:web`) — dipakai modul parity (import/export Excel & PDF).
